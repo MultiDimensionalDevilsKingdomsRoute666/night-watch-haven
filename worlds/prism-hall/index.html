@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Prism Hall — Night Watch Haven</title>
+<!-- Original Night Watch build (CC0). A-Frame 1.8.0 (MIT) from the official CDN. -->
+<script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+<style>
+body{margin:0;background:#03020a}
+#ov{position:fixed;left:8px;top:8px;right:8px;z-index:10;max-width:560px;background:#0a0614d9;color:#eedfff;border:1px solid #9b6bff;border-radius:10px;padding:8px 10px;font:14px system-ui,sans-serif}
+#ov h1{font-size:16px;margin:0 0 4px;color:#e0b8ff}
+#pick{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 4px}
+#ov #pick button{padding:5px 9px;min-height:32px;font-size:13px}
+#ov #pick button.on{background:#e8c8ff;color:#120818}
+#cap{font-size:12px;color:#c9b0ff;margin:0 0 3px}
+.row{display:flex;align-items:center;gap:8px;margin:3px 0;flex-wrap:wrap}
+.row label{width:2.8em;color:#d4b0ff}
+.row input[type=range]{flex:1;min-width:120px;accent-color:#c084ff}
+.row span#vpulse{width:2.6em;text-align:right;font-variant-numeric:tabular-nums}
+#ov button,#ui button,#ui a{background:#160b28dd;color:#eedfff;border:1px solid #b07cff;border-radius:9px;padding:8px 12px;font:15px system-ui;text-decoration:none;min-height:38px}
+#ui{position:fixed;right:10px;bottom:60px;z-index:12;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:92vw}
+#card{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:13;display:none;background:#10081bee;color:#f6eeff;border:1px solid #e0b8ff;border-radius:12px;padding:12px 14px;font:14px/1.45 system-ui;max-width:min(92vw,460px)}
+#card b{color:#e0b8ff}#card button{float:right;background:#2a1650;color:#fff;border:1px solid #b07cff;border-radius:6px}
+#vignette{position:fixed;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at center,transparent 52%,rgba(3,2,10,.55) 100%)}
+</style></head><body>
+<div id="ov">
+ <h1>💎 Prism Hall</h1>
+ <div id="pick">
+  <button data-p="prism" class="on">Prism</button>
+  <button data-p="amethyst">Amethyst</button>
+  <button data-p="aurora">Aurora</button>
+  <button data-p="lantern">Lantern Gold</button>
+ </div>
+ <div id="cap">Drag to look · tap a prism to send a ripple · WASD or tap the floor to walk</div>
+ <div class="row">
+  <button id="bdrift">🌫 Drift</button>
+  <button id="bflow">Wave: Flow</button>
+  <label for="spulse">Pulse</label>
+  <input id="spulse" type="range" min="0.25" max="2.2" step="0.05" value="1">
+  <span id="vpulse">1.00</span>
+ </div>
+</div>
+<div id="ui">
+ <a href="../../">🌳 Haven</a>
+ <a href="../lantern-grove/">🌙 Grove</a>
+ <a href="../tesseract/">🧊 Tesseract</a>
+ <button id="bshimmer">✨ Shimmer</button>
+ <button id="bcenter">⟲ Center</button>
+ <button id="babout">❔ About</button>
+</div>
+<div id="card"></div>
+<div id="vignette"></div>
+<a-scene renderer="antialias:true;colorManagement:true" vr-mode-ui="enabled:true" fog="type:exponential;color:#05030c;density:0.032" background="color:#03020a" loading-screen="dotsColor:#e0b8ff;backgroundColor:#03020a">
+ <a-entity light="type:ambient;color:#6a5a88;intensity:0.22"></a-entity>
+ <a-entity light="type:hemisphere;color:#8a70c0;groundColor:#0a0810;intensity:0.35"></a-entity>
+ <a-entity id="world"></a-entity>
+ <a-entity id="hits"></a-entity>
+ <a-plane id="floorhit" class="clickable" width="24" height="56" position="0 0.01 -20" rotation="-90 0 0" material="visible:false"></a-plane>
+ <a-entity position="-5.2 0 1.8" rotation="0 40 0" class="clickable" id="portal-grove">
+  <a-torus radius="0.6" radius-tubular="0.06" arc="180" position="0 1.6 0" material="color:#cdbbff;emissive:#8f8cff;emissiveIntensity:1.2"></a-torus>
+  <a-plane width="1.15" height="1.6" position="0 0.8 0" material="color:#a99cff;opacity:0.2;transparent:true;side:double"></a-plane>
+  <a-text value="Lantern Grove\ntap to enter" align="center" color="#efe8ff" width="3.2" position="0 2.55 0"></a-text>
+ </a-entity>
+ <a-entity position="5.2 0 1.8" rotation="0 -40 0" class="clickable" id="portal-tess">
+  <a-torus radius="0.6" radius-tubular="0.06" arc="180" position="0 1.6 0" material="color:#6dff8a;emissive:#1aff4a;emissiveIntensity:1.1"></a-torus>
+  <a-plane width="1.15" height="1.6" position="0 0.8 0" material="color:#6dff8a;opacity:0.16;transparent:true;side:double"></a-plane>
+  <a-text value="Tesseract\ntap to enter" align="center" color="#d8ffe0" width="3.2" position="0 2.55 0"></a-text>
+ </a-entity>
+ <a-entity position="0 0 4.2" rotation="0 180 0" class="clickable" id="portal-haven">
+  <a-torus radius="0.6" radius-tubular="0.06" arc="180" position="0 1.6 0" material="color:#ffe9a8;emissive:#ffd86b;emissiveIntensity:1.1"></a-torus>
+  <a-plane width="1.15" height="1.6" position="0 0.8 0" material="color:#ffe9a8;opacity:0.16;transparent:true;side:double"></a-plane>
+  <a-text value="Night Watch Haven\ntap to enter" align="center" color="#fff4d0" width="3.4" position="0 2.55 0"></a-text>
+ </a-entity>
+ <a-entity id="rig" position="0 0 2.2">
+  <a-camera look-controls="touchEnabled:true;magicWindowTrackingEnabled:true" wasd-controls="enabled:false;acceleration:14" position="0 1.6 0">
+   <a-entity cursor="fuse:false" raycaster="objects:.clickable;far:40" position="0 0 -1" geometry="primitive:ring;radiusInner:0.012;radiusOuter:0.02" material="color:#e0b8ff;shader:flat;opacity:.7"></a-entity>
+  </a-camera>
+ </a-entity>
+ <a-entity cursor="rayOrigin:mouse" raycaster="objects:.clickable;far:50"></a-entity>
+</a-scene>
+<script src="prism-hall.js"></script><script src="../lantern-grove/kin-room.js"></script>
+</body></html>
