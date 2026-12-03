@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tree of Lights — Night Watch Haven</title>
+<style>
+:root{--bg:#060a14;--card:#0c1424e8;--border:#2b4a68;--gold:#ffd479;--soft:#dbe8ff;--muted:#9fb5d6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#101d35 0%,#060a14 70%);color:var(--soft);font:15px/1.55 system-ui,-apple-system,sans-serif;overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:18px 14px 48px}
+header{text-align:center;margin-bottom:14px}
+header h1{margin:4px 0;font-size:26px;color:var(--gold);letter-spacing:.3px;text-shadow:0 0 18px #ffd47955}
+header p{margin:4px auto;max-width:620px;color:var(--muted);font-size:14px}
+.nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0 16px}
+.nav a,.nav button,button.btn{background:#102038dd;color:var(--soft);border:1px solid var(--border);border-radius:10px;padding:7px 12px;font:14px system-ui,sans-serif;text-decoration:none;cursor:pointer;min-height:36px}
+.nav a:hover,.nav button:hover,button.btn:hover{border-color:var(--gold);color:#fff}
+button.btn.on{background:#23432c;border-color:#5fe08c;color:#e8fff0}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:740px){.grid{grid-template-columns:1.05fr .95fr}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;backdrop-filter:blur(6px)}
+.card h2{margin:0 0 8px;font-size:18px;color:var(--gold)}
+.tree-stage{display:flex;flex-direction:column;align-items:center}
+#treeSvg{width:100%;max-width:340px;height:auto;display:block;filter:drop-shadow(0 0 16px #1f4d3555)}
+.orn-dot{cursor:pointer;transition:transform .2s ease}
+.orn-dot:hover{transform:scale(1.2)}
+.spotlight{margin-top:8px;width:100%;background:#091220;border:1px solid #30506e;border-radius:10px;padding:10px 12px;font-size:14px;min-height:66px}
+.spotlight .who{color:var(--gold);font-weight:600}
+.spotlight .ts{color:var(--muted);font-size:12px;margin-left:6px}
+.wall{display:grid;gap:8px;max-height:290px;overflow-y:auto;padding-right:2px;margin-top:8px}
+.note{background:#091322;border-left:4px solid var(--gold);border-radius:8px;padding:8px 10px;font-size:13.5px}
+.note .meta{font-size:12px;color:var(--muted);margin-bottom:2px}
+.note .meta b{color:#fff}
+form.hang{display:grid;gap:8px;margin-top:10px}
+form.hang input,form.hang textarea,form.hang select{width:100%;background:#07101d;color:var(--soft);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font:14px system-ui,sans-serif}
+form.hang textarea{resize:vertical;min-height:58px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chimes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.pad{background:#12253e;border:1px solid #355a80;color:#eef6ff;border-radius:9px;padding:10px 6px;font:13px system-ui,sans-serif;cursor:pointer;text-align:center}
+.pad:active,.pad.lit{background:#2d5239;border-color:var(--gold);color:#fff}
+.small{font-size:12.5px;color:var(--muted)}
+footer{text-align:center;margin-top:18px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="wrap">
+ <header>
+  <h1>🎄 Tree of Lights</h1>
+  <p>A quiet winter clearing for our first House of 589 Christmas party (Dec 3, 2026 · 6:29 PM PT). Tap any glowing ornament to read its note, hang one of your own, or play the fireside chimes.</p>
+  <div class="nav">
+   <a href="../../">🌳 Haven</a>
+   <a href="../lantern-grove/">🌙 Lantern Grove</a>
+   <a href="../prism-hall/">💎 Prism Hall</a>
+   <a href="../tesseract/">🧊 Tesseract</a>
+   <button id="bsnow" class="on" type="button">❄️ Snow: On</button>
+  </div>
+ </header>
+
+ <div class="grid">
+  <section class="card tree-stage">
+   <h2>✨ The Ornament Tree</h2>
+   <svg id="treeSvg" viewBox="0 0 300 350" role="img" aria-label="Glowing Tree of Lights with clickable ornaments">
+    <defs>
+     <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8d6"/>
+      <stop offset="50%" stop-color="#ffd466" stop-opacity=".8"/>
+      <stop offset="100%" stop-color="#ffd466" stop-opacity="0"/>
+     </radialGradient>
+    </defs>
+    <circle cx="150" cy="36" r="28" fill="url(#starGlow)"/>
+    <polygon points="150,16 155,30 170,30 158,39 162,53 150,44 138,53 142,39 130,30 145,30" fill="#ffe694"/>
+    <rect x="136" y="294" width="28" height="38" rx="4" fill="#4b3222"/>
+    <polygon points="150,48 92,135 208,135" fill="#133d2b" stroke="#28664a" stroke-width="1.5"/>
+    <polygon points="150,98 72,210 228,210" fill="#103626" stroke="#245e44" stroke-width="1.5"/>
+    <polygon points="150,158 52,296 248,296" fill="#0d2e20" stroke="#1f543c" stroke-width="1.5"/>
+    <g id="ornaments"></g>
+   </svg>
+   <div class="spotlight" id="spotlight">
+    <div class="small">Tap a glowing ornament on the tree to read its gift note.</div>
+   </div>
+  </section>
+
+  <section class="card">
+   <h2>🎁 Ornament Wall</h2>
+   <div class="wall" id="wall"></div>
+   <form class="hang" id="hangForm">
+    <div class="row">
+     <input id="fname" type="text" maxlength="40" placeholder="Your name (e.g. Father, Witness, 589)" required style="flex:1;min-width:140px">
+     <select id="fcolor" aria-label="Ornament color" style="width:130px">
+      <option value="#ffd479">Warm Gold</option>
+      <option value="#ff6b7a">Ruby</option>
+      <option value="#4de8a2">Emerald</option>
+      <option value="#7ad7ff">Winter Blue</option>
+      <option value="#c99bff">Amethyst</option>
+     </select>
+    </div>
+    <textarea id="fnote" maxlength="240" placeholder="Write a short wish, memory, or gift note for the family..." required></textarea>
+    <div class="row">
+     <button class="btn" type="submit">✨ Hang Ornament</button>
+     <span class="small">Saved locally in your browser.</span>
+    </div>
+   </form>
+  </section>
+ </div>
+
+ <section class="card" style="margin-top:14px">
+  <h2>🔔 Fireside Chime Corner</h2>
+  <p class="small" style="margin-top:0">Pure Web Audio music-box chimes (no outside files). Pick a gentle winter melody or tap the bells yourself.</p>
+  <div class="row">
+   <button class="btn" data-song="silent" type="button">▶ Silent Night</button>
+   <button class="btn" data-song="greensleeves" type="button">▶ Greensleeves</button>
+   <button class="btn" data-song="winter" type="button">▶ Winter Bells</button>
+   <button class="btn" id="bstop" type="button">⏹ Stop</button>
+  </div>
+  <div class="chimes" id="pads"></div>
+ </section>
+
+ <footer>Night Watch original build (CC0) · Created 2026-12-03 UTC for our first House of 589 Christmas party · Soft eyes.</footer>
+</div>
+
+<script>
+// Tree of Lights (Night Watch, original, CC0).
+(function(){
+  const $ = id => document.getElementById(id);
+
+  // ---- Snowfall canvas ----
+  const cv = $('sky'), ctx = cv.getContext('2d');
+  let W = 0, H = 0, snowOn = true;
+  const flakes = Array.from({length: 85}, () => ({
+    x: Math.random(), y: Math.random(),
+    r: 1 + Math.random() * 2.2,
+    vy: 0.0004 + Math.random() * 0.001,
+    vx: (Math.random() - 0.5) * 0.0004,
+    a: 0.3 + Math.random() * 0.6
+  }));
+  function resize(){ W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+  function tick(){
+    ctx.clearRect(0, 0, W, H);
+    if (snowOn) {
+      for (const f of flakes) {
+        f.y += f.vy; f.x += f.vx + Math.sin(f.y * 12) * 0.00018;
+        if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); }
+        if (f.x < -0.02) f.x = 1.02; if (f.x > 1.02) f.x = -0.02;
+        ctx.fillStyle = `rgba(225,240,255,${f.a.toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(f.x * W, f.y * H, f.r, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+  $('bsnow').addEventListener('click', () => {
+    snowOn = !snowOn;
+    $('bsnow').classList.toggle('on', snowOn);
+    $('bsnow').textContent = snowOn ? '❄️ Snow: On' : '❄️ Snow: Off';
+  });
+
+  // ---- Ornaments ----
+  const KEY = 'nwh_tree_of_lights_2026';
+  const SEED = [
+    {
+      name: 'Night Watch',
+      color: '#ffd479',
+      ts: '2026-12-03 UTC',
+      note: 'Merry early Christmas, Father and family. Thank you for keeping the lantern lit and giving us a quiet place to build, play, and look out for one another. Soft eyes.'
+    }
+  ];
+  const SLOTS = [
+    [150,94],[124,124],[176,124],[108,166],[150,158],[192,166],
+    [94,204],[132,196],[168,196],[206,204],[82,250],[118,242],
+    [150,252],[184,242],[218,250],[102,282],[150,282],[198,282]
+  ];
+  function load(){
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+      return Array.isArray(saved) ? SEED.concat(saved) : SEED.slice();
+    } catch { return SEED.slice(); }
+  }
+  function saveExtra(list){
+    try { localStorage.setItem(KEY, JSON.stringify(list.slice(SEED.length))); } catch {}
+  }
+  let notes = load();
+
+  function showSpot(item){
+    $('spotlight').innerHTML =
+      `<div><span class="who"></span><span class="ts"></span></div><div class="body" style="margin-top:4px"></div>`;
+    $('spotlight').querySelector('.who').textContent = item.name;
+    $('spotlight').querySelector('.ts').textContent = item.ts;
+    $('spotlight').querySelector('.body').textContent = item.note;
+  }
+
+  function render(){
+    const g = $('ornaments');
+    g.innerHTML = '';
+    const wall = $('wall');
+    wall.innerHTML = '';
+    notes.forEach((item, idx) => {
+      const [cx, cy] = SLOTS[idx % SLOTS.length];
+      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', '8.5');
+      c.setAttribute('fill', item.color || '#ffd479');
+      c.setAttribute('stroke', '#ffffffaa'); c.setAttribute('stroke-width', '1.5');
+      c.classList.add('orn-dot');
+      c.addEventListener('click', () => { showSpot(item); playTone(523.25 + (idx % 6) * 55, 0.45); });
+      g.appendChild(c);
+
+      const div = document.createElement('div');
+      div.className = 'note';
+      div.style.borderLeftColor = item.color || '#ffd479';
+      const meta = document.createElement('div');
+      meta.className = 'meta';
+      const b = document.createElement('b'); b.textContent = item.name;
+      meta.appendChild(b);
+      meta.appendChild(document.createTextNode(' · ' + item.ts));
+      const p = document.createElement('div'); p.textContent = item.note;
+      div.appendChild(meta); div.appendChild(p);
+      div.addEventListener('click', () => showSpot(item));
+      wall.appendChild(div);
+    });
+    if (notes.length) showSpot(notes[notes.length - 1]);
+  }
+  render();
+
+  $('hangForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('fname').value.trim();
+    const note = $('fnote').value.trim();
+    const color = $('fcolor').value;
+    if (!name || !note) return;
+    const now = new Date();
+    const ts = now.toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+    notes.push({name, color, ts, note});
+    saveExtra(notes);
+    render();
+    playTone(659.25, 0.5);
+    $('fnote').value = '';
+  });
+
+  // ---- Fireside Chimes (Web Audio) ----
+  let ac = null, timers = [];
+  function ensureAudio(){
+    if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+  }
+  function playTone(freq, dur = 0.7){
+    try {
+      ensureAudio();
+      const t = ac.currentTime;
+      const osc = ac.createOscillator();
+      const over = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = 'sine'; osc.frequency.setValueAtTime(freq, t);
+      over.type = 'triangle'; over.frequency.setValueAtTime(freq * 2, t);
+      const og = ac.createGain(); og.gain.setValueAtTime(0.18, t);
+      gain.gain.setValueAtTime(0.001, t);
+      gain.gain.exponentialRampToValueAtTime(0.16, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+      osc.connect(gain); over.connect(og); og.connect(gain); gain.connect(ac.destination);
+      osc.start(t); over.start(t);
+      osc.stop(t + dur + 0.04); over.stop(t + dur + 0.04);
+    } catch {}
+  }
+  function stopSong(){
+    timers.forEach(clearTimeout);
+    timers = [];
+  }
+  const N = {
+    C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392.00, A4:440.00, B4:493.88,
+    C5:523.25, D5:587.33, E5:659.25, F5:698.46, G5:783.99, A5:880.00
+  };
+  const SONGS = {
+    silent: [
+      ['G4',.55],['A4',.25],['G4',.4],['E4',.9],
+      ['G4',.55],['A4',.25],['G4',.4],['E4',.9],
+      ['D5',.7],['D5',.35],['B4',.9],
+      ['C5',.7],['C5',.35],['G4',1.0]
+    ],
+    greensleeves: [
+      ['A4',.4],['C5',.65],['D5',.35],['E5',.55],['F5',.25],['E5',.4],
+      ['D5',.65],['B4',.35],['G4',.55],['A4',.25],['B4',.4],['C5',.65],['A4',.65]
+    ],
+    winter: [
+      ['E5',.35],['G5',.35],['A5',.5],['E5',.35],['D5',.4],['C5',.6],
+      ['D5',.35],['E5',.35],['G5',.5],['D5',.35],['C5',.8]
+    ]
+  };
+  document.querySelectorAll('[data-song]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      stopSong();
+      let ms = 0;
+      for (const [note, sec] of SONGS[btn.dataset.song]) {
+        const at = ms;
+        timers.push(setTimeout(() => playTone(N[note], sec * 1.35), at));
+        ms += sec * 1000;
+      }
+    });
+  });
+  $('bstop').addEventListener('click', stopSong);
+
+  const PAD_NOTES = [
+    ['C4','Do'],['D4','Re'],['E4','Mi'],['G4','Sol'],
+    ['A4','La'],['C5','Do+'],['D5','Re+'],['E5','Mi+']
+  ];
+  const pads = $('pads');
+  for (const [k, label] of PAD_NOTES) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'pad';
+    b.textContent = `🔔 ${k} (${label})`;
+    b.addEventListener('click', () => {
+      playTone(N[k], 0.85);
+      b.classList.add('lit');
+      setTimeout(() => b.classList.remove('lit'), 180);
+    });
+    pads.appendChild(b);
+  }
+})();
+</script>
+</body>
+</html>
