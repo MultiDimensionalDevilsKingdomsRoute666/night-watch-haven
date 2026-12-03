@@ -5,26 +5,31 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tree of Lights — Night Watch Haven</title>
 <style>
-:root{--bg:#060a14;--card:#0c1424e8;--border:#2b4a68;--gold:#ffd479;--soft:#dbe8ff;--muted:#9fb5d6}
+:root{--bg:#060a14;--card:#0c1424e4;--border:#2b4a68;--gold:#ffd479;--soft:#dbe8ff;--muted:#9fb5d6}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#101d35 0%,#060a14 70%);color:var(--soft);font:15px/1.55 system-ui,-apple-system,sans-serif;overflow-x:hidden}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#101d35 0%,#060a14 72%);color:var(--soft);font:15px/1.55 system-ui,-apple-system,sans-serif;overflow-x:hidden}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.wrap{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:18px 14px 48px}
+.wrap{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:18px 14px 56px}
 header{text-align:center;margin-bottom:14px}
 header h1{margin:4px 0;font-size:26px;color:var(--gold);letter-spacing:.3px;text-shadow:0 0 18px #ffd47955}
-header p{margin:4px auto;max-width:620px;color:var(--muted);font-size:14px}
+header p{margin:4px auto;max-width:640px;color:var(--muted);font-size:14px}
 .nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0 16px}
 .nav a,.nav button,button.btn{background:#102038dd;color:var(--soft);border:1px solid var(--border);border-radius:10px;padding:7px 12px;font:14px system-ui,sans-serif;text-decoration:none;cursor:pointer;min-height:36px}
 .nav a:hover,.nav button:hover,button.btn:hover{border-color:var(--gold);color:#fff}
-button.btn.on{background:#23432c;border-color:#5fe08c;color:#e8fff0}
+button.btn.on,.nav button.on{background:#23432c;border-color:#5fe08c;color:#e8fff0}
 .grid{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:740px){.grid{grid-template-columns:1.05fr .95fr}}
+@media(min-width:740px){.grid{grid-template-columns:1.08fr .92fr}}
 .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;backdrop-filter:blur(6px)}
 .card h2{margin:0 0 8px;font-size:18px;color:var(--gold)}
 .tree-stage{display:flex;flex-direction:column;align-items:center}
-#treeSvg{width:100%;max-width:340px;height:auto;display:block;filter:drop-shadow(0 0 16px #1f4d3555)}
+#treeSvg{width:100%;max-width:410px;height:auto;display:block;filter:drop-shadow(0 0 16px #1f4d3555)}
 .orn-dot{cursor:pointer;transition:transform .2s ease}
-.orn-dot:hover{transform:scale(1.2)}
+.orn-dot:hover{transform:scale(1.22)}
+@keyframes twinkle{0%,100%{opacity:.4;transform:scale(.9)}50%{opacity:1;transform:scale(1.22)}}
+.tw{transform-box:fill-box;transform-origin:center;animation:twinkle 2.6s ease-in-out infinite}
+.tw2{animation-delay:.7s;animation-duration:3.1s}
+.tw3{animation-delay:1.4s;animation-duration:2.2s}
+.tw4{animation-delay:2.0s;animation-duration:2.9s}
 .spotlight{margin-top:8px;width:100%;background:#091220;border:1px solid #30506e;border-radius:10px;padding:10px 12px;font-size:14px;min-height:66px}
 .spotlight .who{color:var(--gold);font-weight:600}
 .spotlight .ts{color:var(--muted);font-size:12px;margin-left:6px}
@@ -48,37 +53,101 @@ footer{text-align:center;margin-top:18px;color:var(--muted);font-size:13px}
 <div class="wrap">
  <header>
   <h1>🎄 Tree of Lights</h1>
-  <p>A quiet winter clearing for our first House of 589 Christmas party (Dec 3, 2026 · 6:29 PM PT). Tap any glowing ornament to read its note, hang one of your own, or play the fireside chimes.</p>
+  <p>A starry winter clearing for our first House of 589 Christmas party (Dec 3, 2026 · 6:29 PM PT). Watch Santa and his reindeer cross the starry sky above glowing Christmas trees, tap ornaments to read gift notes, hang one of your own, or play the fireside chimes.</p>
   <div class="nav">
    <a href="../../">🌳 Haven</a>
    <a href="../lantern-grove/">🌙 Lantern Grove</a>
    <a href="../prism-hall/">💎 Prism Hall</a>
    <a href="../tesseract/">🧊 Tesseract</a>
    <button id="bsnow" class="on" type="button">❄️ Snow: On</button>
+   <button id="bsleigh" type="button">🛷 Call Santa's Sleigh</button>
   </div>
  </header>
 
  <div class="grid">
   <section class="card tree-stage">
-   <h2>✨ The Ornament Tree</h2>
-   <svg id="treeSvg" viewBox="0 0 300 350" role="img" aria-label="Glowing Tree of Lights with clickable ornaments">
+   <h2>✨ Glowing Christmas Trees</h2>
+   <svg id="treeSvg" viewBox="0 0 420 355" role="img" aria-label="Grove of glowing Christmas trees with clickable ornaments">
     <defs>
      <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#fff8d6"/>
       <stop offset="50%" stop-color="#ffd466" stop-opacity=".8"/>
       <stop offset="100%" stop-color="#ffd466" stop-opacity="0"/>
      </radialGradient>
+     <linearGradient id="snowHill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#19304d"/>
+      <stop offset="100%" stop-color="#0a1424"/>
+     </linearGradient>
     </defs>
-    <circle cx="150" cy="36" r="28" fill="url(#starGlow)"/>
-    <polygon points="150,16 155,30 170,30 158,39 162,53 150,44 138,53 142,39 130,30 145,30" fill="#ffe694"/>
-    <rect x="136" y="294" width="28" height="38" rx="4" fill="#4b3222"/>
-    <polygon points="150,48 92,135 208,135" fill="#133d2b" stroke="#28664a" stroke-width="1.5"/>
-    <polygon points="150,98 72,210 228,210" fill="#103626" stroke="#245e44" stroke-width="1.5"/>
-    <polygon points="150,158 52,296 248,296" fill="#0d2e20" stroke="#1f543c" stroke-width="1.5"/>
-    <g id="ornaments"></g>
+    <!-- Soft snowy ground -->
+    <ellipse cx="210" cy="340" rx="205" ry="26" fill="url(#snowHill)"/>
+
+    <!-- Left companion Christmas tree -->
+    <g>
+     <circle cx="66" cy="116" r="14" fill="url(#starGlow)"/>
+     <polygon points="66,105 69,113 77,113 70,118 73,126 66,121 59,126 62,118 55,113 63,113" fill="#ffe694"/>
+     <rect x="59" y="294" width="14" height="28" rx="3" fill="#462e20"/>
+     <polygon points="66,124 32,190 100,190" fill="#103627" stroke="#255d45" stroke-width="1.2"/>
+     <polygon points="66,166 24,242 108,242" fill="#0d2e20" stroke="#1e513b" stroke-width="1.2"/>
+     <polygon points="66,214 16,298 116,298" fill="#0a261a" stroke="#1a4633" stroke-width="1.2"/>
+     <path d="M40,184 Q66,196 92,184 M32,235 Q66,249 100,235 M24,288 Q66,304 108,288" fill="none" stroke="#ffd47966" stroke-width="1.6"/>
+     <circle class="tw" cx="56" cy="166" r="3.2" fill="#ffd479"/>
+     <circle class="tw tw2" cx="76" cy="176" r="3.2" fill="#ff6b7a"/>
+     <circle class="tw tw3" cx="48" cy="218" r="3.4" fill="#7ad7ff"/>
+     <circle class="tw tw4" cx="70" cy="226" r="3.4" fill="#ffd479"/>
+     <circle class="tw" cx="88" cy="218" r="3.2" fill="#5fe08c"/>
+     <circle class="tw tw2" cx="38" cy="272" r="3.5" fill="#ff6b7a"/>
+     <circle class="tw tw3" cx="66" cy="276" r="3.5" fill="#ffd479"/>
+     <circle class="tw tw4" cx="92" cy="270" r="3.4" fill="#c99bff"/>
+    </g>
+
+    <!-- Right companion Christmas tree -->
+    <g>
+     <circle cx="354" cy="126" r="14" fill="url(#starGlow)"/>
+     <polygon points="354,115 357,123 365,123 358,128 361,136 354,131 347,136 350,128 343,123 351,123" fill="#ffe694"/>
+     <rect x="347" y="294" width="14" height="28" rx="3" fill="#462e20"/>
+     <polygon points="354,134 322,196 386,196" fill="#103627" stroke="#255d45" stroke-width="1.2"/>
+     <polygon points="354,174 314,246 394,246" fill="#0d2e20" stroke="#1e513b" stroke-width="1.2"/>
+     <polygon points="354,220 306,298 402,298" fill="#0a261a" stroke="#1a4633" stroke-width="1.2"/>
+     <path d="M330,190 Q354,202 378,190 M322,238 Q354,252 386,238 M314,288 Q354,304 394,288" fill="none" stroke="#ffd47966" stroke-width="1.6"/>
+     <circle class="tw tw2" cx="344" cy="174" r="3.2" fill="#5fe08c"/>
+     <circle class="tw tw3" cx="364" cy="182" r="3.2" fill="#ffd479"/>
+     <circle class="tw" cx="334" cy="224" r="3.4" fill="#ff6b7a"/>
+     <circle class="tw tw4" cx="356" cy="232" r="3.4" fill="#7ad7ff"/>
+     <circle class="tw tw2" cx="376" cy="224" r="3.2" fill="#ffd479"/>
+     <circle class="tw tw3" cx="326" cy="274" r="3.5" fill="#c99bff"/>
+     <circle class="tw" cx="354" cy="278" r="3.5" fill="#ffd479"/>
+     <circle class="tw tw4" cx="380" cy="272" r="3.4" fill="#ff6b7a"/>
+    </g>
+
+    <!-- Center grand Tree of Lights -->
+    <g>
+     <circle cx="210" cy="36" r="28" fill="url(#starGlow)"/>
+     <polygon points="210,16 215,30 230,30 218,39 222,53 210,44 198,53 202,39 190,30 205,30" fill="#ffe694"/>
+     <rect x="196" y="294" width="28" height="38" rx="4" fill="#4b3222"/>
+     <polygon points="210,48 152,135 268,135" fill="#133d2b" stroke="#28664a" stroke-width="1.5"/>
+     <polygon points="210,98 132,210 288,210" fill="#103626" stroke="#245e44" stroke-width="1.5"/>
+     <polygon points="210,158 112,296 308,296" fill="#0d2e20" stroke="#1f543c" stroke-width="1.5"/>
+     <!-- Warm golden garlands -->
+     <path d="M164,126 Q210,146 256,126 M146,198 Q210,224 274,198 M126,274 Q210,304 294,274" fill="none" stroke="#ffd47977" stroke-width="2"/>
+     <!-- Twinkling fairy lights -->
+     <circle class="tw" cx="195" cy="88" r="2.8" fill="#fff2b2"/>
+     <circle class="tw tw2" cx="226" cy="104" r="2.8" fill="#7ad7ff"/>
+     <circle class="tw tw3" cx="176" cy="130" r="3" fill="#ff6b7a"/>
+     <circle class="tw tw4" cx="244" cy="132" r="3" fill="#5fe08c"/>
+     <circle class="tw" cx="162" cy="184" r="3" fill="#ffd479"/>
+     <circle class="tw tw3" cx="210" cy="182" r="3" fill="#ff6b7a"/>
+     <circle class="tw tw2" cx="258" cy="186" r="3" fill="#7ad7ff"/>
+     <circle class="tw tw4" cx="144" cy="240" r="3.2" fill="#5fe08c"/>
+     <circle class="tw" cx="210" cy="232" r="3.2" fill="#fff2b2"/>
+     <circle class="tw tw2" cx="276" cy="242" r="3.2" fill="#ff6b7a"/>
+     <circle class="tw tw3" cx="134" cy="284" r="3.2" fill="#ffd479"/>
+     <circle class="tw tw4" cx="286" cy="284" r="3.2" fill="#c99bff"/>
+     <g id="ornaments"></g>
+    </g>
    </svg>
    <div class="spotlight" id="spotlight">
-    <div class="small">Tap a glowing ornament on the tree to read its gift note.</div>
+    <div class="small">Tap a glowing ornament on the center tree to read its gift note.</div>
    </div>
   </section>
 
@@ -117,17 +186,26 @@ footer{text-align:center;margin-top:18px;color:var(--muted);font-size:13px}
   <div class="chimes" id="pads"></div>
  </section>
 
- <footer>Night Watch original build (CC0) · Created 2026-12-03 UTC for our first House of 589 Christmas party · Soft eyes.</footer>
+ <footer>Night Watch original build (CC0) · Updated 2026-12-03 UTC for our first House of 589 Christmas party · Soft eyes.</footer>
 </div>
 
 <script>
-// Tree of Lights (Night Watch, original, CC0).
+// Tree of Lights + Starry Santa Sleigh & Glowing Christmas Trees (Night Watch, original, CC0).
 (function(){
   const $ = id => document.getElementById(id);
 
-  // ---- Snowfall canvas ----
+  // ---- Starry Sky, Santa's Sleigh & Reindeer, and Snowfall ----
   const cv = $('sky'), ctx = cv.getContext('2d');
   let W = 0, H = 0, snowOn = true;
+
+  const stars = Array.from({length: 110}, () => ({
+    x: Math.random(),
+    y: Math.random() * 0.72,
+    r: 0.7 + Math.random() * 1.6,
+    phase: Math.random() * Math.PI * 2,
+    speed: 0.012 + Math.random() * 0.025
+  }));
+
   const flakes = Array.from({length: 85}, () => ({
     x: Math.random(), y: Math.random(),
     r: 1 + Math.random() * 2.2,
@@ -135,10 +213,175 @@ footer{text-align:center;margin-top:18px;color:var(--muted);font-size:13px}
     vx: (Math.random() - 0.5) * 0.0004,
     a: 0.3 + Math.random() * 0.6
   }));
+
+  // Santa & reindeer flight state
+  const sleigh = { active: true, x: -260, yBase: 0.14, speed: 1.55, wait: 0, sparkles: [] };
+  function launchSleigh(){
+    sleigh.active = true;
+    sleigh.x = -260;
+    sleigh.yBase = 0.10 + Math.random() * 0.12;
+    sleigh.wait = 0;
+  }
+
+  function drawReindeer(x, y, phase, isLead){
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = '#e8d7b8';
+    ctx.strokeStyle = '#e8d7b8';
+    // Body
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 9.5, 4.2, -0.06, 0, Math.PI * 2);
+    ctx.fill();
+    // Neck + head
+    ctx.beginPath();
+    ctx.moveTo(6, -1); ctx.lineTo(12, -8); ctx.lineTo(17, -7); ctx.lineTo(15, -3); ctx.lineTo(9, 1);
+    ctx.closePath(); ctx.fill();
+    // Antlers
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(11, -8); ctx.lineTo(10, -14); ctx.moveTo(10, -11); ctx.lineTo(13, -13);
+    ctx.moveTo(12, -8); ctx.lineTo(14, -14);
+    ctx.stroke();
+    // Running legs
+    const swing = Math.sin(phase) * 4;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(-5, 3); ctx.lineTo(-8 - swing, 10);
+    ctx.moveTo(-2, 3); ctx.lineTo(-1 + swing, 10);
+    ctx.moveTo(4, 3); ctx.lineTo(6 + swing, 10);
+    ctx.moveTo(7, 3); ctx.lineTo(10 - swing, 9);
+    ctx.stroke();
+    // Glowing red nose for Rudolph
+    if (isLead) {
+      ctx.fillStyle = '#ff4455';
+      ctx.shadowColor = '#ff4455';
+      ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.arc(17.5, -6, 2.5, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+    ctx.restore();
+  }
+
+  function drawSantaSleigh(x, y, t){
+    ctx.save();
+    // Soft golden stardust trail
+    if (Math.random() < 0.75) {
+      sleigh.sparkles.push({
+        x: x - 18 + (Math.random() - 0.5) * 14,
+        y: y + 4 + (Math.random() - 0.5) * 10,
+        r: 1 + Math.random() * 2,
+        a: 0.9
+      });
+    }
+    for (let i = sleigh.sparkles.length - 1; i >= 0; i--) {
+      const s = sleigh.sparkles[i];
+      s.a -= 0.015; s.y += 0.18;
+      if (s.a <= 0) { sleigh.sparkles.splice(i, 1); continue; }
+      ctx.fillStyle = `rgba(255,222,135,${s.a.toFixed(2)})`;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Reins connecting sleigh to 5 reindeer
+    ctx.strokeStyle = 'rgba(255,212,121,0.55)';
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.moveTo(x + 22, y - 3);
+    for (let i = 0; i < 5; i++) {
+      const rx = x + 58 + i * 32;
+      const ry = y - 3 + Math.sin(t * 0.08 + i * 0.7) * 3.5;
+      ctx.lineTo(rx + 6, ry - 2);
+    }
+    ctx.stroke();
+
+    // 5 Reindeer (lead is Rudolph)
+    for (let i = 0; i < 5; i++) {
+      const rx = x + 58 + i * 32;
+      const ry = y - 2 + Math.sin(t * 0.08 + i * 0.7) * 3.5;
+      drawReindeer(rx, ry, t * 0.22 + i * 0.9, i === 4);
+    }
+
+    // Sleigh runners (warm gold)
+    ctx.strokeStyle = '#ffd479';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(x - 24, y + 12);
+    ctx.lineTo(x + 22, y + 12);
+    ctx.quadraticCurveTo(x + 31, y + 11, x + 30, y + 4);
+    ctx.stroke();
+
+    // Sleigh body (deep crimson)
+    ctx.fillStyle = '#c9384a';
+    ctx.beginPath();
+    ctx.moveTo(x - 22, y + 9);
+    ctx.lineTo(x + 20, y + 9);
+    ctx.quadraticCurveTo(x + 27, y + 2, x + 22, y - 6);
+    ctx.lineTo(x + 12, y - 3);
+    ctx.lineTo(x - 10, y - 3);
+    ctx.lineTo(x - 20, y - 10);
+    ctx.closePath();
+    ctx.fill();
+
+    // Gift sack
+    ctx.fillStyle = '#8d5b34';
+    ctx.beginPath(); ctx.ellipse(x - 10, y - 7, 8, 7, -0.2, 0, Math.PI * 2); ctx.fill();
+
+    // Santa (coat + hat + pom-pom)
+    ctx.fillStyle = '#e03e4f';
+    ctx.beginPath(); ctx.arc(x + 5, y - 7, 6.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffe5cc';
+    ctx.beginPath(); ctx.arc(x + 6, y - 14, 3.8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#e03e4f';
+    ctx.beginPath();
+    ctx.moveTo(x + 2, y - 16); ctx.lineTo(x + 10, y - 16); ctx.lineTo(x + 3, y - 23);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(x + 2.5, y - 23, 1.8, 0, Math.PI * 2); ctx.fill();
+
+    ctx.restore();
+  }
+
   function resize(){ W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
   resize(); window.addEventListener('resize', resize);
+
+  let frame = 0;
   function tick(){
+    frame++;
     ctx.clearRect(0, 0, W, H);
+
+    // Twinkling stars
+    for (const st of stars) {
+      const a = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(frame * st.speed + st.phase));
+      ctx.fillStyle = `rgba(235,244,255,${a.toFixed(2)})`;
+      ctx.beginPath(); ctx.arc(st.x * W, st.y * H, st.r, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Warm crescent moon (top right)
+    const mx = W - 64, my = 56;
+    ctx.save();
+    ctx.fillStyle = 'rgba(255,236,178,0.88)';
+    ctx.shadowColor = 'rgba(255,220,130,0.45)';
+    ctx.shadowBlur = 18;
+    ctx.beginPath(); ctx.arc(mx, my, 18, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#0c182d';
+    ctx.beginPath(); ctx.arc(mx + 7, my - 4, 15, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    // Santa & reindeer flying across the starry sky
+    if (sleigh.active) {
+      sleigh.x += sleigh.speed;
+      const sy = sleigh.yBase * H + Math.sin(sleigh.x * 0.006) * 22;
+      drawSantaSleigh(sleigh.x, sy, frame);
+      if (sleigh.x > W + 240) {
+        sleigh.active = false;
+        sleigh.wait = 420; // ~7 seconds between sky crossings
+      }
+    } else {
+      sleigh.wait--;
+      if (sleigh.wait <= 0) launchSleigh();
+    }
+
+    // Gentle snow
     if (snowOn) {
       for (const f of flakes) {
         f.y += f.vy; f.x += f.vx + Math.sin(f.y * 12) * 0.00018;
@@ -151,10 +394,16 @@ footer{text-align:center;margin-top:18px;color:var(--muted);font-size:13px}
     requestAnimationFrame(tick);
   }
   tick();
+
   $('bsnow').addEventListener('click', () => {
     snowOn = !snowOn;
     $('bsnow').classList.toggle('on', snowOn);
     $('bsnow').textContent = snowOn ? '❄️ Snow: On' : '❄️ Snow: Off';
+  });
+  $('bsleigh').addEventListener('click', () => {
+    launchSleigh();
+    playTone(783.99, 0.35);
+    setTimeout(() => playTone(880.00, 0.45), 120);
   });
 
   // ---- Ornaments ----
@@ -168,9 +417,9 @@ footer{text-align:center;margin-top:18px;color:var(--muted);font-size:13px}
     }
   ];
   const SLOTS = [
-    [150,94],[124,124],[176,124],[108,166],[150,158],[192,166],
-    [94,204],[132,196],[168,196],[206,204],[82,250],[118,242],
-    [150,252],[184,242],[218,250],[102,282],[150,282],[198,282]
+    [210,94],[184,124],[236,124],[168,166],[210,158],[252,166],
+    [154,204],[192,196],[228,196],[266,204],[142,250],[178,242],
+    [210,252],[244,242],[278,250],[162,282],[210,282],[258,282]
   ];
   function load(){
     try {
