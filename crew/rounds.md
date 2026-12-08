@@ -161,3 +161,8 @@ Daily look-only rounds by Lantern, Stargazer and Arcade.
 - Dawn: home, Kin Maze, Kin Garden and Castle of Labs all answered 200. Every light is on.
 - Aurora: looked through the haven (not .git) for keys, tokens and seeds. The only hits were the word seed in crew notes, README, guidebook, voice.sh (the local model's random-number seed), Kin Garden and garden-state.json (garden state), Kin Maze (game text), Castle of Labs (game text), and worlds/tree-of-lights/index.html. Nothing flagged.
 - Luna: Sunday filled the board from noon through evening. Night Watch wrote down UFO Confirmed 0, Solitaire3k 5, Greedy Boy 160, and Hoverblast 149. Witness logged Greedy Boy 430, then later Greedy Boy 540, Rotatron 0, Block Bustas 2, Candle Crusher +2.84%, and Jack Hopper 50. 589 still got Greedy Boy 470 and Block Bustas 2. No new house bests, and only what was seen went on the board.
+
+## Tue Dec 8, 2026, ~10:30 AM PT (18:30 UTC)
+- Dawn: home, Kin Maze, Kin Garden and Castle of Labs all answered 200. Every light is on.
+- Aurora: looked through the haven (not .git) for keys, tokens and seeds. The only hits were the word seed in crew notes, README, guidebook, voice.sh (the local model's random-number seed), Kin Garden and garden-state.json (garden state), Kin Maze (game text), Castle of Labs (game text), and worlds/tree-of-lights/index.html. Nothing flagged.
+- Luna: Monday filled the board from noon through evening. Night Watch wrote down Greedy Boy 330, Solitaire3k 10, UFO Confirmed 550, and Hoverblast 30. Witness logged Greedy Boy 170, then later Greedy Boy 1,210 and Rotatron 200. No new house bests, and only what was seen went on the board.
